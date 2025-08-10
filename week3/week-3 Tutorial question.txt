@@ -1,0 +1,7 @@
+﻿1. WAP to swap the number using (call by value and call by reference).
+2. WAP to find the largest element of an array.
+3. WAP to sort array elements in ascending order
+4. WAP to read 10 numbers from keyboard to store these num into array and then calculate sum of these num using function
+5. WAP reads two 2-D arrays,adds the corresponding elements and displays the result on the screen. 
+6. WAP to write a program to show different function of string like strlen, strcat, strcpy, strcmp.
+

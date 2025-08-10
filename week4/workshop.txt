@@ -1,0 +1,190 @@
+1. Program to Create Memory for int, char, and float Variables at Run Time:
+c
+Copy code
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *intVar;
+    char *charVar;
+    float *floatVar;
+
+    // Allocate memory for int, char, and float variables
+    intVar = (int *)malloc(sizeof(int));
+    charVar = (char *)malloc(sizeof(char));
+    floatVar = (float *)malloc(sizeof(float));
+
+    // Check if memory allocation is successful
+    if (intVar == NULL || charVar == NULL || floatVar == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1; // Exit with an error code
+    }
+
+    // Input values for int, char, and float variables
+    printf("Enter an integer: ");
+    scanf("%d", intVar);
+
+    printf("Enter a character: ");
+    scanf(" %c", charVar); // Note the space before %c to consume the newline character.
+
+    printf("Enter a float: ");
+    scanf("%f", floatVar);
+
+    // Display the values
+    printf("\nValues entered:\n");
+    printf("Integer: %d\n", *intVar);
+    printf("Character: %c\n", *charVar);
+    printf("Float: %.2f\n", *floatVar);
+
+    // Free allocated memory
+    free(intVar);
+    free(charVar);
+    free(floatVar);
+
+    return 0;
+}
+2. Finding Maximum in an Array Using Dynamic Memory Allocation in C:
+c
+Copy code
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n, *arr, max;
+
+    // Input the number of elements
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    // Allocate memory for the array
+    arr = (int *)malloc(n * sizeof(int));
+
+    // Check if memory allocation is successful
+    if (arr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1; // Exit with an error code
+    }
+
+    // Input elements into the array
+    printf("Enter %d elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // Find the maximum element
+    max = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+
+    // Display the result
+    printf("Maximum element in the array: %d\n", max);
+
+    // Free allocated memory
+    free(arr);
+
+    return 0;
+}
+3. Program that Allocates Memory Space as Required by the User for Three Arrays:
+c
+Copy code
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *arr1, *arr2, *arr3, n;
+
+    // Input the number of elements
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    // Allocate memory for three arrays
+    arr1 = (int *)malloc(n * sizeof(int));
+    arr2 = (int *)malloc(n * sizeof(int));
+    arr3 = (int *)malloc(n * sizeof(int));
+
+    // Check if memory allocation is successful
+    if (arr1 == NULL || arr2 == NULL || arr3 == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1; // Exit with an error code
+    }
+
+    // Input elements into the first two arrays
+    printf("Enter %d elements for Array 1:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr1[i]);
+    }
+
+    printf("Enter %d elements for Array 2:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr2[i]);
+    }
+
+    // Sum corresponding array elements and store them in the third array
+    for (int i = 0; i < n; i++) {
+        arr3[i] = arr1[i] + arr2[i];
+    }
+
+    // Display the result
+    printf("\nSum of corresponding array elements (Array 3):\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr3[i]);
+    }
+
+    // Free allocated memory
+    free(arr1);
+    free(arr2);
+    free(arr3);
+
+    return 0;
+}
+4. Program to Allocate Memory for n Integer Numbers and Pass to a Function that Returns the Sum:
+c
+Copy code
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function to calculate the sum of an array
+int calculateSum(int *arr, int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += arr[i];
+    }
+    return sum;
+}
+
+int main() {
+    int *arr, n, sum;
+
+    // Input the number of elements
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    // Allocate memory for the array
+    arr = (int *)malloc(n * sizeof(int));
+
+    // Check if memory allocation is successful
+    if (arr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1; // Exit with an error code
+    }
+
+    // Input elements into the array
+    printf("Enter %d integer numbers:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // Calculate the sum using the function
+    sum = calculateSum(arr, n);
+
+    // Display the result
+    printf("Sum of the numbers: %d\n", sum);
+
+    // Free allocated memory
+    free(arr);
+
+    return 0;
+}

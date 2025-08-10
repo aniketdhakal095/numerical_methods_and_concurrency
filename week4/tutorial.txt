@@ -1,0 +1,98 @@
+1. Program to Store n Elements in an Array and Print Them Using Pointers:
+c
+Copy code
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    // Input the number of elements
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    // Declare an array of size n
+    int arr[n];
+
+    // Input elements using pointers
+    printf("Enter %d elements:\n", n);
+    for (int *ptr = arr; ptr < arr + n; ptr++) {
+        scanf("%d", ptr);
+    }
+
+    // Print elements using pointers
+    printf("Elements in the array:\n");
+    for (int *ptr = arr; ptr < arr + n; ptr++) {
+        printf("%d ", *ptr);
+    }
+
+    return 0;
+}
+2. Program to Compute the Sum of All Elements in an Array Using Pointers:
+c
+Copy code
+#include <stdio.h>
+
+int main() {
+    int n, sum = 0;
+
+    // Input the number of elements
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    // Declare an array of size n
+    int arr[n];
+
+    // Input elements using pointers and compute the sum
+    printf("Enter %d elements:\n", n);
+    for (int *ptr = arr; ptr < arr + n; ptr++) {
+        scanf("%d", ptr);
+        sum += *ptr;
+    }
+
+    // Print the sum of elements
+    printf("Sum of elements in the array: %d\n", sum);
+
+    return 0;
+}
+3. Program to Search an Element in an Array Using Pointers:
+c
+Copy code
+#include <stdio.h>
+
+int main() {
+    int n, key, found = 0;
+
+    // Input the number of elements
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    // Declare an array of size n
+    int arr[n];
+
+    // Input elements using pointers
+    printf("Enter %d elements:\n", n);
+    for (int *ptr = arr; ptr < arr + n; ptr++) {
+        scanf("%d", ptr);
+    }
+
+    // Input the element to search
+    printf("Enter the element to search: ");
+    scanf("%d", &key);
+
+    // Search for the element using pointers
+    for (int *ptr = arr; ptr < arr + n; ptr++) {
+        if (*ptr == key) {
+            found = 1;
+            break;
+        }
+    }
+
+    // Print the result
+    if (found) {
+        printf("%d found in the array.\n", key);
+    } else {
+        printf("%d not found in the array.\n", key);
+    }
+
+    return 0;
+}
